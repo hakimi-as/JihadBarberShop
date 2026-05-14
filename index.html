@@ -855,6 +855,40 @@
     @keyframes drawC { to { stroke-dashoffset: 0; } }
 
     /* ============================================================
+       SCHEDULE MODAL
+    ============================================================ */
+    #scheduleOverlay {
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.72);
+      z-index: 3000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: var(--s4);
+    }
+    #scheduleOverlay.open { display: flex; }
+    .schedule-panel {
+      background: var(--bg-1);
+      border: 1px solid var(--bg-3);
+      border-radius: 2px;
+      width: min(680px, 100%);
+      height: min(560px, 90vh);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transform: scale(0.94);
+      opacity: 0;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+    #scheduleOverlay.open .schedule-panel { transform: scale(1); opacity: 1; }
+    .schedule-header {
+      padding: var(--s3) var(--s4);
+      border-bottom: 1px solid var(--bg-3);
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    /* ============================================================
        FOOTER
     ============================================================ */
     .site-footer {
@@ -1213,6 +1247,7 @@
               <div class="bc-stars">★★★★★</div>
               <ul class="bc-skills"><li>Fade &amp; Taper</li><li>Classic Cuts</li><li>Beard Trim</li></ul>
               <button class="btn-primary-gold bc-book" onclick="bookBarber('Aliff')">Book Aliff</button>
+              <button class="btn-ghost bc-book" style="margin-top:6px" onclick="openSchedule('Aliff')">Schedule</button>
             </div>
           </div>
         </div>
@@ -1228,6 +1263,7 @@
               <div class="bc-stars">★★★★★</div>
               <ul class="bc-skills"><li>Modern Styles</li><li>Skin Fade</li><li>Creative Cuts</li></ul>
               <button class="btn-primary-gold bc-book" onclick="bookBarber('Ahmad')">Book Ahmad</button>
+              <button class="btn-ghost bc-book" style="margin-top:6px" onclick="openSchedule('Ahmad')">Schedule</button>
             </div>
           </div>
         </div>
@@ -1243,6 +1279,7 @@
               <div class="bc-stars">★★★★☆</div>
               <ul class="bc-skills"><li>Curly &amp; Afro</li><li>French Crop</li><li>Hair Design</li></ul>
               <button class="btn-primary-gold bc-book" onclick="bookBarber('Abrar')">Book Abrar</button>
+              <button class="btn-ghost bc-book" style="margin-top:6px" onclick="openSchedule('Abrar')">Schedule</button>
             </div>
           </div>
         </div>
@@ -1267,41 +1304,41 @@
         <button class="filter-btn" data-filter="fade">Fade</button>
       </div>
       <div class="styles-grid" id="stylesGrid">
-        <div class="style-card reveal" data-cat="modern"  onclick="openModal('Afro',      'RM 30.00','images/afro.jpg',     4.5,'Afro is derived from the term Afro-American. A natural hairstyle with volume and character.')">
-          <div class="sc-img"><img src="images/afro.jpg"       alt="Afro"       loading="lazy" onerror="this.style.display='none'"></div>
-          <div class="sc-info"><h3>Afro</h3>       <span>RM 30.00</span></div>
+        <div class="style-card reveal" data-cat="modern"  onclick="openModal('Afro','RM 30.00','https://images.unsplash.com/photo-1578390432942-d323db577792?w=600&q=80&fit=crop',4.5,'Afro is derived from the term Afro-American. A natural hairstyle with volume and character.')">
+          <div class="sc-img"><img src="https://images.unsplash.com/photo-1578390432942-d323db577792?w=600&q=80&fit=crop" alt="Afro" loading="lazy"></div>
+          <div class="sc-info"><h3>Afro</h3><span>RM 30.00</span></div>
         </div>
-        <div class="style-card reveal reveal-d1" data-cat="classic" onclick="openModal('Bowl',      'RM 25.00','images/bowl.jpg',     4,'A practical low-maintenance cut that works for all hair types and face shapes.')">
-          <div class="sc-img"><img src="images/bowl.jpg"       alt="Bowl"       loading="lazy" onerror="this.style.display='none'"></div>
-          <div class="sc-info"><h3>Bowl</h3>       <span>RM 25.00</span></div>
+        <div class="style-card reveal reveal-d1" data-cat="classic" onclick="openModal('Bowl','RM 25.00','https://images.unsplash.com/photo-1544535379-b81233c1a64e?w=600&q=80&fit=crop',4,'A practical low-maintenance cut that works for all hair types and face shapes.')">
+          <div class="sc-img"><img src="https://images.unsplash.com/photo-1544535379-b81233c1a64e?w=600&q=80&fit=crop" alt="Bowl" loading="lazy"></div>
+          <div class="sc-info"><h3>Bowl</h3><span>RM 25.00</span></div>
         </div>
-        <div class="style-card reveal reveal-d2" data-cat="classic" onclick="openModal('Crew',      'RM 15.00','images/crew.jpg',     5,'An excellent option for diamond faces — extra length on top with a mid-level fade.')">
-          <div class="sc-img"><img src="images/crew.jpg"       alt="Crew"       loading="lazy" onerror="this.style.display='none'"></div>
-          <div class="sc-info"><h3>Crew</h3>       <span>RM 15.00</span></div>
+        <div class="style-card reveal reveal-d2" data-cat="classic" onclick="openModal('Crew','RM 15.00','https://images.unsplash.com/photo-1562004760-aceed7bb0fe3?w=600&q=80&fit=crop',5,'An excellent option for diamond faces — extra length on top with a mid-level fade.')">
+          <div class="sc-img"><img src="https://images.unsplash.com/photo-1562004760-aceed7bb0fe3?w=600&q=80&fit=crop" alt="Crew" loading="lazy"></div>
+          <div class="sc-info"><h3>Crew</h3><span>RM 15.00</span></div>
         </div>
-        <div class="style-card reveal" data-cat="modern"  onclick="openModal('Curly',     'RM 20.00','images/curly.jpg',    4.5,'Volume-boosting style that gives your hair a rich and thick look.')">
-          <div class="sc-img"><img src="images/curly.jpg"      alt="Curly"      loading="lazy" onerror="this.style.display='none'"></div>
-          <div class="sc-info"><h3>Curly</h3>      <span>RM 20.00</span></div>
+        <div class="style-card reveal" data-cat="modern"  onclick="openModal('Curly','RM 20.00','https://images.unsplash.com/photo-1579119159780-51419861f69f?w=600&q=80&fit=crop',4.5,'Volume-boosting style that gives your hair a rich and thick look.')">
+          <div class="sc-img"><img src="https://images.unsplash.com/photo-1579119159780-51419861f69f?w=600&q=80&fit=crop" alt="Curly" loading="lazy"></div>
+          <div class="sc-info"><h3>Curly</h3><span>RM 20.00</span></div>
         </div>
-        <div class="style-card reveal reveal-d1" data-cat="classic" onclick="openModal('Curtain',   'RM 20.00','images/curtain.jpg',  4,'Suits all hair types and face shapes — straight or curly, round or square.')">
-          <div class="sc-img"><img src="images/curtain.jpg"    alt="Curtain"    loading="lazy" onerror="this.style.display='none'"></div>
-          <div class="sc-info"><h3>Curtain</h3>    <span>RM 20.00</span></div>
+        <div class="style-card reveal reveal-d1" data-cat="classic" onclick="openModal('Curtain','RM 20.00','https://images.unsplash.com/photo-1640301133543-41fe25ad6450?w=600&q=80&fit=crop',4,'Suits all hair types and face shapes — straight or curly, round or square.')">
+          <div class="sc-img"><img src="https://images.unsplash.com/photo-1640301133543-41fe25ad6450?w=600&q=80&fit=crop" alt="Curtain" loading="lazy"></div>
+          <div class="sc-info"><h3>Curtain</h3><span>RM 20.00</span></div>
         </div>
-        <div class="style-card reveal reveal-d2" data-cat="fade"    onclick="openModal('French Crop','RM 25.00','images/frenchcrop.jpg',5,'Highly adaptable to various face shapes and hair types.')">
-          <div class="sc-img"><img src="images/frenchcrop.jpg" alt="French Crop" loading="lazy" onerror="this.style.display='none'"></div>
+        <div class="style-card reveal reveal-d2" data-cat="fade"    onclick="openModal('French Crop','RM 25.00','https://images.unsplash.com/photo-1599011176306-4a96f1516d4d?w=600&q=80&fit=crop',5,'Highly adaptable to various face shapes and hair types.')">
+          <div class="sc-img"><img src="https://images.unsplash.com/photo-1599011176306-4a96f1516d4d?w=600&q=80&fit=crop" alt="French Crop" loading="lazy"></div>
           <div class="sc-info"><h3>French Crop</h3><span>RM 25.00</span></div>
         </div>
-        <div class="style-card reveal" data-cat="fade"    onclick="openModal('High Fade', 'RM 25.00','images/highfade.jpg', 4.5,'High-contrast look focusing attention upward — ideal for highlighting facial features.')">
-          <div class="sc-img"><img src="images/highfade.jpg"   alt="High Fade"  loading="lazy" onerror="this.style.display='none'"></div>
-          <div class="sc-info"><h3>High Fade</h3>  <span>RM 25.00</span></div>
+        <div class="style-card reveal" data-cat="fade"    onclick="openModal('High Fade','RM 25.00','https://images.unsplash.com/photo-1629189784191-9afdcbcb0398?w=600&q=80&fit=crop',4.5,'High-contrast look focusing attention upward — ideal for highlighting facial features.')">
+          <div class="sc-img"><img src="https://images.unsplash.com/photo-1629189784191-9afdcbcb0398?w=600&q=80&fit=crop" alt="High Fade" loading="lazy"></div>
+          <div class="sc-info"><h3>High Fade</h3><span>RM 25.00</span></div>
         </div>
-        <div class="style-card reveal reveal-d1" data-cat="fade"    onclick="openModal('Low Fade',  'RM 25.00','images/lowfade.jpg',  4.5,'Top length blends naturally with the fade. Visually slims and lengthens the face.')">
-          <div class="sc-img"><img src="images/lowfade.jpg"    alt="Low Fade"   loading="lazy" onerror="this.style.display='none'"></div>
-          <div class="sc-info"><h3>Low Fade</h3>   <span>RM 25.00</span></div>
+        <div class="style-card reveal reveal-d1" data-cat="fade"    onclick="openModal('Low Fade','RM 25.00','https://images.unsplash.com/photo-1630827020718-3433092696e7?w=600&q=80&fit=crop',4.5,'Top length blends naturally with the fade. Visually slims and lengthens the face.')">
+          <div class="sc-img"><img src="https://images.unsplash.com/photo-1630827020718-3433092696e7?w=600&q=80&fit=crop" alt="Low Fade" loading="lazy"></div>
+          <div class="sc-info"><h3>Low Fade</h3><span>RM 25.00</span></div>
         </div>
-        <div class="style-card reveal reveal-d2" data-cat="modern"  onclick="openModal('Mullet',    'RM 30.00','images/mullet.jpg',   5,'Shorter sides and top, long backs — can be curly, wavy or worked into fades.')">
-          <div class="sc-img"><img src="images/mullet.jpg"     alt="Mullet"     loading="lazy" onerror="this.style.display='none'"></div>
-          <div class="sc-info"><h3>Mullet</h3>     <span>RM 30.00</span></div>
+        <div class="style-card reveal reveal-d2" data-cat="modern"  onclick="openModal('Mullet','RM 30.00','https://images.unsplash.com/photo-1567894340315-735d7c361db0?w=600&q=80&fit=crop',5,'Shorter sides and top, long backs — can be curly, wavy or worked into fades.')">
+          <div class="sc-img"><img src="https://images.unsplash.com/photo-1567894340315-735d7c361db0?w=600&q=80&fit=crop" alt="Mullet" loading="lazy"></div>
+          <div class="sc-info"><h3>Mullet</h3><span>RM 30.00</span></div>
         </div>
       </div>
     </div>
@@ -1577,6 +1614,20 @@
   <button id="backTop" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
     <i class="fa-solid fa-arrow-up"></i>
   </button>
+
+  <!-- ============================================================
+       SCHEDULE MODAL
+  ============================================================ -->
+  <div id="scheduleOverlay" onclick="if(event.target===this)closeSchedule()">
+    <div class="schedule-panel">
+      <div class="schedule-header">
+        <span class="label" id="scheduleBarberName"></span>
+        <h3 class="display" style="font-size:1.5rem;margin-top:4px">Availability</h3>
+        <button class="auth-close" onclick="closeSchedule()" aria-label="Close">&times;</button>
+      </div>
+      <iframe id="scheduleFrame" src="" frameborder="0" style="width:100%;flex:1;border:none;background:white;border-radius:2px"></iframe>
+    </div>
+  </div>
 
   <!-- Content injected by tasks below -->
 
@@ -1994,6 +2045,27 @@
       });
 
       document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAuth(); });
+    })();
+
+    /* ---- SCHEDULE MODAL ---- */
+    (function () {
+      const overlay = document.getElementById('scheduleOverlay');
+      const frame   = document.getElementById('scheduleFrame');
+      const label   = document.getElementById('scheduleBarberName');
+      const SCHED_URL = 'https://script.google.com/macros/s/AKfycbwisZmGtOF5m2GBOjlBmJB3uHaJaWD1iQdzRFhTGr37zxyq3J0Nm14a-YpcTZUhJewv/exec';
+
+      window.openSchedule = function (name) {
+        label.textContent = name;
+        frame.src = SCHED_URL;
+        overlay.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      };
+      window.closeSchedule = function () {
+        overlay.classList.remove('open');
+        document.body.style.overflow = '';
+        setTimeout(() => { frame.src = ''; }, 350);
+      };
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSchedule(); });
     })();
 
     /* ---- CONTACT FORM ---- */
