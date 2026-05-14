@@ -1643,8 +1643,8 @@
         const body = `Name=${encodeURIComponent(name)}&Date=${encodeURIComponent(date)}&Time=${encodeURIComponent(time)}&Barber=${encodeURIComponent(state.selectedBarber)}`;
 
         fetch('https://script.google.com/macros/s/AKfycbzcUeaTICDKVT6uCDIATNwvllS_EOMlk9TONZp_VYUWq-BIqoAuKB0e87PaPXWaw-ajSQ/exec', {
-          redirect: 'follow', method: 'POST', body,
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          method: 'POST', mode: 'no-cors', body,
+          headers: { 'Content-Type': 'text/plain' },
         })
         .then(() => {
           document.getElementById('wSuccessSummary').innerHTML = document.getElementById('wSummary').innerHTML;
@@ -2029,8 +2029,8 @@
         const body  = `FirstName=${encodeURIComponent(first)}&LastName=${encodeURIComponent(last)}&Email=${encodeURIComponent(email)}&Message=${encodeURIComponent(msg)}`;
 
         fetch('https://script.google.com/macros/s/AKfycbwgdVwtwKflGqPaRcNMTj4TU7wjqiWbcwiuuaLkBxR6zEJLktn0vxNsVZh1T-Dm1IX4/exec', {
-          redirect: 'follow', method: 'POST', body,
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          method: 'POST', mode: 'no-cors', body,
+          headers: { 'Content-Type': 'text/plain' },
         })
         .then(() => {
           fb.textContent = 'Message sent. We\'ll be in touch soon.';
