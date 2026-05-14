@@ -1,0 +1,2067 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jihad Barbershop — Premium Grooming Studio</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.3.0/css/all.min.css">
+  <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+
+  <style>
+    /* ============================================================
+       TOKENS
+    ============================================================ */
+    :root {
+      --gold:        #b8952a;
+      --gold-light:  #d4af50;
+      --gold-dim:    rgba(184, 149, 42, 0.10);
+      --gold-border: rgba(184, 149, 42, 0.20);
+
+      --bg:          #0c0c0c;
+      --bg-1:        #111111;
+      --bg-2:        #181818;
+      --bg-3:        #202020;
+
+      --ink:         #f0ece4;
+      --ink-2:       #a09a8e;
+      --ink-3:       #555048;
+
+      --font-display: 'Bebas Neue', cursive;
+      --font-body:    'Poppins', sans-serif;
+
+      --nav-h: 68px;
+
+      /* 8-point spacing scale */
+      --s1:  8px;
+      --s2:  16px;
+      --s3:  24px;
+      --s4:  32px;
+      --s5:  40px;
+      --s6:  48px;
+      --s7:  64px;
+      --s8:  80px;
+      --s9:  96px;
+      --s10: 128px;
+    }
+
+    /* ============================================================
+       RESET
+    ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; overflow-x: hidden; }
+    body {
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--ink);
+      overflow-x: hidden;
+      cursor: none;
+    }
+    a { text-decoration: none; color: inherit; }
+    img { display: block; max-width: 100%; }
+    button { font-family: var(--font-body); }
+    section[id] { scroll-margin-top: var(--nav-h); }
+
+    /* ============================================================
+       TYPOGRAPHY UTILITIES
+    ============================================================ */
+    .label {
+      display: inline-block;
+      font-size: 0.625rem;     /* 10px */
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .display {
+      font-family: var(--font-display);
+      line-height: 1;
+      letter-spacing: 0.02em;
+    }
+    .muted { color: var(--ink-2); }
+
+    /* ============================================================
+       BUTTONS
+    ============================================================ */
+    .btn-primary-gold {
+      display: inline-block;
+      padding: var(--s2) var(--s5);
+      background: var(--gold);
+      color: #0c0c0c;
+      font-size: 0.6875rem;   /* 11px */
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      border: none;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .btn-primary-gold:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+      color: #0c0c0c;
+    }
+    .btn-ghost {
+      display: inline-block;
+      padding: var(--s2) var(--s5);
+      background: transparent;
+      color: var(--ink);
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      border: 1px solid var(--bg-3);
+      border-radius: 2px;
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s, transform 0.2s;
+    }
+    .btn-ghost:hover {
+      border-color: var(--ink-2);
+      color: var(--ink);
+      transform: translateY(-2px);
+    }
+
+    /* ============================================================
+       SCROLL REVEAL
+    ============================================================ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-d1 { transition-delay: 0.1s; }
+    .reveal-d2 { transition-delay: 0.2s; }
+    .reveal-d3 { transition-delay: 0.3s; }
+    .reveal-d4 { transition-delay: 0.4s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      *, *::before, *::after { animation-duration: 1ms !important; transition-duration: 1ms !important; }
+    }
+
+    /* ============================================================
+       SECTION SHELL
+    ============================================================ */
+    .section-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 var(--s4);
+    }
+    .section-header {
+      margin-bottom: var(--s7);
+    }
+    .section-header .label { margin-bottom: var(--s2); }
+    .section-header h2 {
+      font-size: clamp(2.5rem, 5vw, 3.5rem);
+      margin-bottom: var(--s2);
+    }
+    .section-header p {
+      font-size: 0.875rem;
+      color: var(--ink-2);
+      line-height: 1.8;
+      max-width: 480px;
+    }
+
+    /* ============================================================
+       FLOATING LABEL INPUT
+    ============================================================ */
+    .field {
+      position: relative;
+      margin-bottom: var(--s3);
+    }
+    .field input,
+    .field textarea {
+      width: 100%;
+      padding: 22px var(--s2) 8px;
+      background: var(--bg-2);
+      border: 1px solid var(--bg-3);
+      border-radius: 2px;
+      color: var(--ink);
+      font-size: 0.9rem;
+      font-family: var(--font-body);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .field input:focus,
+    .field textarea:focus { border-color: var(--gold); }
+    .field input.invalid,
+    .field textarea.invalid { border-color: #c0392b; }
+    .field label {
+      position: absolute;
+      top: 15px;
+      left: var(--s2);
+      font-size: 0.8125rem;
+      color: var(--ink-3);
+      pointer-events: none;
+      transition: top 0.18s, font-size 0.18s, color 0.18s;
+    }
+    .field input:focus ~ label,
+    .field input:not(:placeholder-shown) ~ label,
+    .field textarea:focus ~ label,
+    .field textarea:not(:placeholder-shown) ~ label {
+      top: 6px;
+      font-size: 0.625rem;
+      letter-spacing: 0.15em;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+    .field-error {
+      font-size: 0.7rem;
+      color: #c0392b;
+      margin-top: var(--s1);
+      display: none;
+    }
+
+    /* ============================================================
+       FEEDBACK BANNER
+    ============================================================ */
+    .feedback {
+      padding: var(--s2) var(--s3);
+      border-radius: 2px;
+      font-size: 0.8rem;
+      margin-bottom: var(--s3);
+      display: none;
+    }
+    .feedback.ok  { background: rgba(39,174,96,0.1);  color: #27ae60; }
+    .feedback.err { background: rgba(192,57,43,0.1);  color: #c0392b; }
+
+    /* ============================================================
+       PRELOADER
+    ============================================================ */
+    #preloader {
+      position: fixed;
+      inset: 0;
+      background: #000;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.75s cubic-bezier(0.76, 0, 0.24, 1);
+    }
+    #preloader.exit { transform: translateY(-100%); }
+
+    .pl-inner { text-align: center; }
+
+    .pl-wordmark {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 8vw, 4.5rem);
+      letter-spacing: 0.15em;
+      color: var(--gold);
+      display: flex;
+      justify-content: center;
+      gap: 1px;
+      margin-bottom: var(--s2);
+    }
+    .pl-wordmark span {
+      opacity: 0;
+      transform: translateY(16px);
+      animation: plLetterIn 0.45s forwards ease-out;
+    }
+    @keyframes plLetterIn { to { opacity: 1; transform: translateY(0); } }
+
+    .pl-sub {
+      font-size: 0.625rem;
+      letter-spacing: 0.3em;
+      color: var(--ink-3);
+      text-transform: uppercase;
+      margin-bottom: var(--s4);
+      opacity: 0;
+      animation: plFadeIn 0.5s 0.65s forwards;
+    }
+    .pl-track {
+      width: 200px;
+      height: 1px;
+      background: var(--bg-3);
+      margin: 0 auto var(--s1);
+      overflow: hidden;
+    }
+    .pl-bar {
+      height: 100%;
+      width: 0;
+      background: var(--gold);
+      transition: width 0.08s linear;
+    }
+    .pl-pct {
+      font-size: 0.625rem;
+      letter-spacing: 0.2em;
+      color: var(--ink-3);
+      opacity: 0;
+      animation: plFadeIn 0.5s 0.65s forwards;
+    }
+    @keyframes plFadeIn { to { opacity: 1; } }
+
+    /* ============================================================
+       NAVBAR
+    ============================================================ */
+    #navbar {
+      position: fixed;
+      inset: 0 0 auto 0;
+      height: var(--nav-h);
+      z-index: 800;
+      transition: background 0.35s, border-color 0.35s, backdrop-filter 0.35s;
+      border-bottom: 1px solid transparent;
+    }
+    #navbar.scrolled {
+      background: rgba(12,12,12,0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-color: var(--bg-3);
+    }
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 var(--s4);
+      height: 100%;
+      display: flex;
+      align-items: center;
+      gap: var(--s4);
+    }
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: var(--s2);
+      flex-shrink: 0;
+    }
+    .nav-logo-mark {
+      width: 32px; height: 32px;
+      border-radius: 4px;
+      background: var(--gold);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display);
+      font-size: 0.875rem;
+      letter-spacing: 0.04em;
+      color: #0c0c0c;
+      flex-shrink: 0;
+    }
+    .nav-brand span {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+    }
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 0;
+      margin: 0 auto;
+    }
+    .nav-link {
+      display: block;
+      padding: var(--s1) var(--s2);
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-2);
+      transition: color 0.2s;
+      position: relative;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -2px; left: var(--s2); right: var(--s2);
+      height: 1px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transition: transform 0.25s;
+    }
+    .nav-link:hover,
+    .nav-link.active { color: var(--ink); }
+    .nav-link.active::after { transform: scaleX(1); }
+
+    .nav-end { display: flex; align-items: center; gap: var(--s2); margin-left: auto; }
+    .nav-icon-btn {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--bg-3);
+      background: none;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      transition: border-color 0.2s;
+    }
+    .nav-icon-btn:hover { border-color: var(--ink-3); }
+    .nav-profile-img { width: 16px; filter: invert(1) opacity(0.5); }
+    .nav-initial {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+    .nav-burger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: var(--s1);
+    }
+    .nav-burger span {
+      display: block;
+      width: 22px; height: 1.5px;
+      background: var(--ink-2);
+      transition: background 0.2s;
+    }
+    .nav-burger:hover span { background: var(--ink); }
+
+    .mobile-menu {
+      position: fixed;
+      inset: 0;
+      background: var(--bg);
+      z-index: 850;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transform: translateX(100%);
+      transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .mobile-menu.open { transform: translateX(0); }
+    .mobile-close {
+      position: absolute;
+      top: var(--s4); right: var(--s4);
+      background: none; border: none;
+      color: var(--ink-2);
+      font-size: 1.25rem;
+      cursor: pointer;
+    }
+    .mobile-menu ul { list-style: none; text-align: center; }
+    .mobile-link {
+      display: block;
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 8vw, 3rem);
+      letter-spacing: 0.08em;
+      color: var(--ink-2);
+      padding: var(--s2) 0;
+      transition: color 0.2s;
+    }
+    .mobile-link:hover { color: var(--gold); }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .nav-burger { display: flex; }
+    }
+
+    /* ============================================================
+       HERO
+    ============================================================ */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: var(--bg);
+    }
+    #heroCanvas {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.6;
+    }
+    .hero-body {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: calc(var(--nav-h) + var(--s8)) var(--s4) var(--s9);
+      max-width: 860px;
+      width: 100%;
+    }
+    .hero-body > .label { margin-bottom: var(--s4); }
+
+    .hero-title {
+      display: block;
+      margin-bottom: var(--s4);
+      overflow: hidden;
+    }
+    .ht-solid {
+      display: block;
+      font-size: clamp(5rem, 16vw, 11rem);
+      color: var(--ink);
+      opacity: 0;
+      transform: translateX(-40px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .ht-outline {
+      display: block;
+      font-size: clamp(5rem, 16vw, 11rem);
+      color: transparent;
+      -webkit-text-stroke: 1.5px var(--gold);
+      opacity: 0;
+      transform: translateX(40px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .ht-solid.in,
+    .ht-outline.in { opacity: 1; transform: translateX(0); }
+
+    .hero-tag {
+      font-size: 0.75rem;
+      letter-spacing: 0.18em;
+      color: var(--ink-2);
+      text-transform: uppercase;
+      margin-bottom: var(--s6);
+      min-height: 1.2em;
+    }
+    .cursor-blink { animation: blink 0.9s step-end infinite; color: var(--gold); }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+    .hero-cta {
+      display: flex;
+      gap: var(--s2);
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: var(--s8);
+    }
+
+    .hero-stats {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--s6);
+      border: 1px solid var(--bg-3);
+      padding: var(--s3) var(--s6);
+      border-radius: 2px;
+    }
+    .hero-stat { text-align: center; }
+    .stat-n {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 2rem;
+      letter-spacing: 0.05em;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .hero-stat span {
+      display: block;
+      font-size: 0.625rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+      margin-top: 4px;
+    }
+    .hero-divider {
+      width: 1px;
+      height: 40px;
+      background: var(--bg-3);
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: var(--s4);
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--s1);
+    }
+    .hero-scroll-line {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      animation: scrollLine 1.8s ease-in-out infinite;
+    }
+    @keyframes scrollLine { 0%,100%{opacity:0.3} 50%{opacity:1} }
+    .hero-scroll span {
+      font-size: 0.5625rem;
+      letter-spacing: 0.25em;
+      color: var(--ink-3);
+      text-transform: uppercase;
+    }
+
+    /* ============================================================
+       BARBERS
+    ============================================================ */
+    .section-barbers {
+      padding: var(--s10) 0;
+      background: var(--bg-1);
+      border-top: 1px solid var(--bg-2);
+      border-bottom: 1px solid var(--bg-2);
+    }
+    .barbers-row {
+      display: flex;
+      gap: var(--s4);
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .barber-card {
+      width: 260px;
+      height: 320px;
+      perspective: 900px;
+      cursor: pointer;
+    }
+    .bc-inner {
+      width: 100%; height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.4,0,0.2,1);
+    }
+    .barber-card:hover .bc-inner { transform: rotateY(180deg); }
+    .bc-front, .bc-back {
+      position: absolute; inset: 0;
+      backface-visibility: hidden;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: var(--s2);
+      padding: var(--s4) var(--s3);
+      border-radius: 2px;
+    }
+    .bc-front {
+      background: var(--bg-2);
+      border: 1px solid var(--bg-3);
+    }
+    .bc-back {
+      background: var(--bg-2);
+      border: 1px solid var(--gold-border);
+      transform: rotateY(180deg);
+    }
+    .bc-avatar {
+      width: 72px; height: 72px;
+      border-radius: 50%;
+      background: var(--bg-3);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      color: var(--ink-2);
+      margin-bottom: var(--s1);
+    }
+    .bc-avatar--gold {
+      background: var(--gold);
+      color: #0c0c0c;
+    }
+    .bc-name { font-size: 1.5rem; letter-spacing: 0.08em; }
+    .bc-role { color: var(--ink-3); margin-top: -4px; }
+    .bc-stars { color: var(--gold); font-size: 0.875rem; letter-spacing: 2px; }
+    .bc-skills {
+      list-style: none;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--ink-2);
+      line-height: 2;
+    }
+    .bc-book { font-size: 0.625rem; padding: var(--s1) var(--s3); }
+
+    /* ============================================================
+       STYLES
+    ============================================================ */
+    .section-styles {
+      padding: var(--s10) 0;
+      background: var(--bg);
+    }
+    .filter-row {
+      display: flex;
+      gap: var(--s1);
+      margin-bottom: var(--s6);
+      flex-wrap: wrap;
+    }
+    .filter-btn {
+      padding: 6px var(--s3);
+      background: none;
+      border: 1px solid var(--bg-3);
+      border-radius: 2px;
+      color: var(--ink-3);
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .filter-btn:hover { border-color: var(--ink-3); color: var(--ink-2); }
+    .filter-btn.active { border-color: var(--gold); color: var(--gold); background: var(--gold-dim); }
+
+    .styles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: var(--s2);
+    }
+    .style-card {
+      background: var(--bg-1);
+      border: 1px solid var(--bg-2);
+      border-radius: 2px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .style-card:hover { border-color: var(--bg-3); transform: translateY(-3px); }
+    .style-card.hidden { display: none; }
+    .sc-img { overflow: hidden; aspect-ratio: 4/3; background: var(--bg-2); }
+    .sc-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; display: block; }
+    .style-card:hover .sc-img img { transform: scale(1.04); }
+    .sc-info {
+      padding: var(--s2) var(--s3);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+    .sc-info h3 {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      letter-spacing: 0.05em;
+      color: var(--ink);
+    }
+    .sc-info span { font-size: 0.875rem; font-weight: 600; color: var(--gold); }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.8);
+      z-index: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--s4);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s;
+    }
+    .modal-overlay.open { opacity: 1; pointer-events: all; }
+    .modal-box {
+      background: var(--bg-1);
+      border: 1px solid var(--bg-3);
+      border-radius: 2px;
+      max-width: 480px;
+      width: 100%;
+      overflow: hidden;
+      position: relative;
+      transform: scale(0.94);
+      transition: transform 0.25s;
+    }
+    .modal-overlay.open .modal-box { transform: scale(1); }
+    .modal-close {
+      position: absolute; top: var(--s2); right: var(--s2);
+      background: none; border: none;
+      color: var(--ink-3); font-size: 1rem;
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+    .modal-close:hover { color: var(--ink); }
+    .modal-img { width: 100%; aspect-ratio: 16/9; object-fit: cover; }
+    .modal-body { padding: var(--s4); }
+    .modal-name { font-size: 2rem; letter-spacing: 0.05em; margin-bottom: var(--s1); }
+    .modal-stars { color: var(--gold); margin-bottom: var(--s2); font-size: 0.875rem; letter-spacing: 2px; }
+    .modal-desc { font-size: 0.825rem; line-height: 1.8; margin-bottom: var(--s3); }
+    .modal-price { font-size: 1.25rem; font-weight: 700; color: var(--gold); margin-bottom: var(--s3); }
+
+    /* ============================================================
+       BOOKING
+    ============================================================ */
+    .section-booking {
+      padding: var(--s10) 0;
+      background: var(--bg-1);
+      border-top: 1px solid var(--bg-2);
+    }
+    .wizard {
+      max-width: 600px;
+      background: var(--bg-2);
+      border: 1px solid var(--bg-3);
+      border-radius: 2px;
+      padding: var(--s6) var(--s5);
+    }
+    .wiz-progress {
+      display: flex;
+      align-items: center;
+      margin-bottom: var(--s6);
+    }
+    .wiz-step-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.5625rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+    }
+    .wiz-dot {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      border: 1px solid var(--bg-3);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.6875rem;
+      font-weight: 700;
+      color: var(--ink-3);
+      transition: background 0.3s, border-color 0.3s, color 0.3s;
+    }
+    .wiz-step-wrap.active .wiz-dot { background: var(--gold); border-color: var(--gold); color: #0c0c0c; }
+    .wiz-step-wrap.done   .wiz-dot { border-color: var(--gold); color: var(--gold); }
+    .wiz-step-wrap.active,
+    .wiz-step-wrap.done   { color: var(--ink-2); }
+    .wiz-line {
+      flex: 1;
+      height: 1px;
+      background: var(--bg-3);
+      margin: 0 var(--s1) 14px;
+      transition: background 0.3s;
+    }
+    .wiz-line.active { background: var(--gold); }
+    .wiz-title { font-size: 1.5rem; letter-spacing: 0.06em; margin-bottom: var(--s4); color: var(--ink); }
+    .wiz-panel { animation: panelIn 0.3s ease; }
+    @keyframes panelIn { from { opacity: 0; transform: translateX(12px); } to { opacity: 1; transform: translateX(0); } }
+
+    .booking-barbers {
+      display: flex;
+      gap: var(--s2);
+      margin-bottom: var(--s4);
+      flex-wrap: wrap;
+    }
+    .booking-barber-btn {
+      flex: 1;
+      min-width: 120px;
+      background: var(--bg-3);
+      border: 1px solid var(--bg-3);
+      border-radius: 2px;
+      padding: var(--s3) var(--s2);
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .booking-barber-btn:hover { border-color: var(--ink-3); }
+    .booking-barber-btn.selected { border-color: var(--gold); background: var(--gold-dim); }
+    .bb-av {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: var(--bg-2);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      color: var(--ink-2);
+      margin: 0 auto var(--s1);
+    }
+    .bb-av--gold { background: var(--gold); color: #0c0c0c; }
+    .bb-name { font-size: 0.875rem; font-weight: 600; color: var(--ink); }
+    .bb-role { font-size: 0.625rem; letter-spacing: 0.1em; color: var(--ink-3); margin-top: 2px; }
+
+    .wiz-summary {
+      background: var(--bg-3);
+      border-radius: 2px;
+      padding: var(--s3) var(--s4);
+      font-size: 0.825rem;
+      line-height: 2;
+      color: var(--ink-2);
+    }
+    .wiz-summary strong { color: var(--gold); font-weight: 600; }
+
+    /* SVG checkmark animation */
+    .svg-circle { stroke-dasharray: 163; stroke-dashoffset: 163; animation: drawC 0.55s 0.1s ease forwards; }
+    .svg-check  { stroke-dasharray: 40;  stroke-dashoffset: 40;  animation: drawC 0.4s  0.6s ease forwards; }
+    @keyframes drawC { to { stroke-dashoffset: 0; } }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    .site-footer {
+      background: var(--bg-1);
+      border-top: 1px solid var(--bg-3);
+      padding: var(--s8) 0 var(--s4);
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: var(--s7);
+      margin-bottom: var(--s7);
+    }
+    .footer-tagline { font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--ink-3); margin-bottom: var(--s3); }
+    .footer-copy    { font-size: 0.8125rem; color: var(--ink-3); line-height: 1.6; }
+    .footer-col-label { font-size: 0.625rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: var(--s2); }
+    .footer-list { list-style: none; display: flex; flex-direction: column; gap: var(--s1); }
+    .footer-list a { font-size: 0.875rem; color: var(--ink-2); transition: color 0.2s; }
+    .footer-list a:hover { color: var(--gold); }
+    .footer-social { display: flex; gap: var(--s2); margin-top: var(--s1); }
+    .fsoc {
+      width: 36px; height: 36px;
+      border: 1px solid var(--bg-3);
+      border-radius: 2px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--ink-3);
+      font-size: 0.875rem;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .fsoc:hover { border-color: var(--gold); color: var(--gold); }
+
+    .footer-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--bg-3);
+      padding-top: var(--s3);
+      font-size: 0.75rem;
+    }
+    .footer-bar-text  { color: var(--ink-3); }
+    .footer-bar-gold  { color: var(--gold); letter-spacing: 0.06em; }
+
+    #backTop {
+      position: fixed; bottom: var(--s4); right: var(--s4);
+      width: 40px; height: 40px;
+      background: var(--bg-2);
+      border: 1px solid var(--bg-3);
+      border-radius: 2px;
+      color: var(--ink-2);
+      font-size: 0.875rem;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      z-index: 200;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.3s, border-color 0.2s, color 0.2s;
+    }
+    #backTop.visible { opacity: 1; pointer-events: auto; }
+    #backTop:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* ============================================================
+       AUTH MODAL
+    ============================================================ */
+    #authOverlay {
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.72);
+      z-index: 3000;
+      display: none;
+      align-items: stretch;
+      justify-content: flex-end;
+    }
+    #authOverlay.open { display: flex; }
+
+    .auth-panel {
+      width: min(420px, 100vw);
+      background: var(--bg-1);
+      border-left: 1px solid var(--bg-3);
+      padding: var(--s6) var(--s5);
+      overflow-y: auto;
+      transform: translateX(100%);
+      transition: transform 0.38s cubic-bezier(0.22,1,0.36,1);
+      display: flex;
+      flex-direction: column;
+      gap: var(--s4);
+    }
+    #authOverlay.open .auth-panel { transform: translateX(0); }
+
+    .auth-close {
+      position: absolute; top: var(--s3); right: var(--s3);
+      background: none; border: none; cursor: pointer;
+      color: var(--ink-3); font-size: 1.5rem; line-height: 1;
+      transition: color 0.2s;
+    }
+    .auth-close:hover { color: var(--ink); }
+
+    .auth-logo { margin-bottom: var(--s1); }
+
+    .auth-tabs {
+      display: flex;
+      border-bottom: 1px solid var(--bg-3);
+      gap: 0;
+    }
+    .auth-tab {
+      flex: 1;
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      color: var(--ink-3);
+      font-family: var(--font-body);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: var(--s2) 0;
+      cursor: pointer;
+      transition: color 0.2s, border-color 0.2s;
+      margin-bottom: -1px;
+    }
+    .auth-tab.active { color: var(--gold); border-bottom-color: var(--gold); }
+
+    .auth-switch { font-size: 0.8125rem; color: var(--ink-3); text-align: center; margin-top: var(--s2); }
+    .auth-link { background: none; border: none; color: var(--gold); cursor: pointer; font-size: inherit; padding: 0; text-decoration: underline; }
+
+    /* ============================================================
+       CONTACT
+    ============================================================ */
+    .section-contact {
+      padding: var(--s10) 0;
+      background: var(--bg-1);
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--s9);
+      align-items: start;
+    }
+    .contact-details { display: flex; flex-direction: column; gap: var(--s4); margin-bottom: var(--s6); }
+    .contact-item { display: flex; align-items: flex-start; gap: var(--s2); }
+    .contact-icon { font-size: 1.125rem; color: var(--gold); margin-top: 2px; flex-shrink: 0; }
+    .contact-label { font-size: 0.625rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 2px; }
+    .contact-value { font-size: 0.9375rem; color: var(--ink-2); transition: color 0.2s; }
+    .contact-value:hover { color: var(--gold); }
+
+    .hours-block {
+      border-top: 1px solid var(--bg-3);
+      padding-top: var(--s4);
+    }
+    .hours-label { font-size: 0.625rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: var(--s2); }
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8125rem;
+      color: var(--ink-2);
+      padding: 5px 0;
+      border-bottom: 1px solid var(--bg-3);
+    }
+    .hours-note { font-size: 0.75rem; color: var(--ink-3); margin-top: var(--s1); }
+
+    .contact-form-wrap {
+      background: var(--bg-2);
+      border: 1px solid var(--bg-3);
+      border-radius: 2px;
+      padding: var(--s6);
+    }
+    .contact-form-wrap .field { margin-bottom: var(--s3); }
+    .contact-form-wrap textarea { resize: vertical; min-height: 120px; }
+    .field-err { display: block; font-size: 0.75rem; color: #c25e5e; margin-top: 4px; min-height: 1em; }
+
+    /* ============================================================
+       CURSOR
+    ============================================================ */
+    #cursorDot {
+      position: fixed;
+      width: 6px; height: 6px;
+      background: var(--gold);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%);
+    }
+    #cursorRing {
+      position: fixed;
+      width: 28px; height: 28px;
+      border: 1px solid rgba(184,149,42,0.5);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9997;
+      transform: translate(-50%, -50%);
+      transition: width 0.2s, height 0.2s, border-color 0.2s, background 0.2s;
+    }
+    #cursorRing.grow {
+      width: 44px; height: 44px;
+      border-color: var(--gold);
+      background: rgba(184,149,42,0.04);
+    }
+    @media (hover: none) {
+      #cursorDot, #cursorRing { display: none; }
+      body { cursor: auto; }
+    }
+
+    /* ============================================================
+       RESPONSIVE
+    ============================================================ */
+    @media (max-width: 1024px) {
+      .contact-grid  { grid-template-columns: 1fr; gap: var(--s7); }
+      .footer-grid   { grid-template-columns: 1fr 1fr; gap: var(--s5); }
+      .footer-brand  { grid-column: 1 / -1; }
+    }
+    @media (max-width: 768px) {
+      .section-inner { padding: 0 var(--s3); }
+      .barbers-row   { flex-direction: column; align-items: center; }
+      .styles-grid   { grid-template-columns: repeat(2, 1fr); }
+      .booking-barbers { flex-direction: column; }
+      .footer-grid   { grid-template-columns: 1fr; }
+      .footer-bar    { flex-direction: column; gap: var(--s1); text-align: center; }
+      .contact-form-wrap { padding: var(--s4) var(--s3); }
+      .hero-title { font-size: clamp(3.5rem, 14vw, 8rem); }
+      .wiz-summary { padding: var(--s3); }
+    }
+    @media (max-width: 480px) {
+      .styles-grid { grid-template-columns: 1fr; }
+      .hero-stats  { gap: var(--s4); }
+      #authPanel   { width: 100vw; border-left: none; }
+      .filter-row  { flex-wrap: wrap; }
+    }
+
+    /* Respect reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      html { scroll-behavior: auto; }
+      #preloader { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Cursor elements -->
+  <div id="cursorDot"></div>
+  <div id="cursorRing"></div>
+
+  <!-- ============================================================
+       PRELOADER
+  ============================================================ -->
+  <div id="preloader">
+    <div class="pl-inner">
+      <div class="pl-wordmark" id="plWordmark"></div>
+      <p class="pl-sub">Premium Grooming Studio</p>
+      <div class="pl-track"><div class="pl-bar" id="plBar"></div></div>
+      <span class="pl-pct" id="plPct">0%</span>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       NAVBAR
+  ============================================================ -->
+  <nav id="navbar">
+    <div class="nav-inner">
+      <a href="#home" class="nav-brand">
+        <div class="nav-logo-mark" aria-hidden="true">JB</div>
+        <span>Jihad Barber</span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home"    class="nav-link">Home</a></li>
+        <li><a href="#barbers" class="nav-link">Barbers</a></li>
+        <li><a href="#styles"  class="nav-link">Style & Price</a></li>
+        <li><a href="#booking" class="nav-link">Booking</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+      <div class="nav-end">
+        <button id="navAuthBtn" class="nav-icon-btn" aria-label="Login">
+          <i class="fa-regular fa-user" style="font-size:0.875rem;color:var(--ink-2);" id="navProfileImg"></i>
+          <span id="navInitial" class="nav-initial" style="display:none"></span>
+        </button>
+        <button id="navBurger" class="nav-burger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div id="mobileMenu" class="mobile-menu">
+    <button id="mobileClose" class="mobile-close">✕</button>
+    <ul>
+      <li><a href="#home"    class="mobile-link">Home</a></li>
+      <li><a href="#barbers" class="mobile-link">Barbers</a></li>
+      <li><a href="#styles"  class="mobile-link">Style & Price</a></li>
+      <li><a href="#booking" class="mobile-link">Booking</a></li>
+      <li><a href="#contact" class="mobile-link">Contact</a></li>
+    </ul>
+  </div>
+
+  <!-- ============================================================
+       HERO
+  ============================================================ -->
+  <section id="home" class="hero">
+    <canvas id="heroCanvas"></canvas>
+    <div class="hero-body">
+      <span class="label reveal">Est. 2024 &mdash; Kuala Lumpur</span>
+      <h1 class="hero-title display">
+        <span class="ht-solid" id="htSolid">JIHAD</span>
+        <span class="ht-outline" id="htOutline">BARBER</span>
+      </h1>
+      <p class="hero-tag reveal reveal-d2">
+        <span id="typingEl"></span><span class="cursor-blink">|</span>
+      </p>
+      <div class="hero-cta reveal reveal-d3">
+        <a href="#booking" class="btn-primary-gold">Book Appointment</a>
+        <a href="#styles"  class="btn-ghost">Explore Styles</a>
+      </div>
+      <div class="hero-stats reveal reveal-d4">
+        <div class="hero-stat">
+          <strong class="stat-n" data-target="3">0</strong>
+          <span>Expert Barbers</span>
+        </div>
+        <div class="hero-divider"></div>
+        <div class="hero-stat">
+          <strong class="stat-n" data-target="9">0</strong>
+          <span>Signature Cuts</span>
+        </div>
+        <div class="hero-divider"></div>
+        <div class="hero-stat">
+          <strong class="stat-n" data-target="7">0</strong>
+          <span>Days Open</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <div class="hero-scroll-line"></div>
+      <span>scroll</span>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       BARBERS
+  ============================================================ -->
+  <section id="barbers" class="section-barbers">
+    <div class="section-inner">
+      <div class="section-header">
+        <span class="label reveal">Our Team</span>
+        <h2 class="display reveal reveal-d1">Meet the Barbers</h2>
+        <p class="reveal reveal-d2">Skilled craftsmen dedicated to making every visit exceptional. Hover a card to see their specialties.</p>
+      </div>
+      <div class="barbers-row">
+        <div class="barber-card reveal reveal-d1">
+          <div class="bc-inner">
+            <div class="bc-front">
+              <div class="bc-avatar">A</div>
+              <h3 class="display bc-name">Aliff</h3>
+              <span class="label bc-role">Senior Barber</span>
+            </div>
+            <div class="bc-back">
+              <h3 class="display bc-name" style="color:var(--gold)">Aliff</h3>
+              <div class="bc-stars">★★★★★</div>
+              <ul class="bc-skills"><li>Fade &amp; Taper</li><li>Classic Cuts</li><li>Beard Trim</li></ul>
+              <button class="btn-primary-gold bc-book" onclick="bookBarber('Aliff')">Book Aliff</button>
+            </div>
+          </div>
+        </div>
+        <div class="barber-card reveal reveal-d2">
+          <div class="bc-inner">
+            <div class="bc-front">
+              <div class="bc-avatar bc-avatar--gold">A</div>
+              <h3 class="display bc-name">Ahmad</h3>
+              <span class="label bc-role">Head Barber</span>
+            </div>
+            <div class="bc-back">
+              <h3 class="display bc-name" style="color:var(--gold)">Ahmad</h3>
+              <div class="bc-stars">★★★★★</div>
+              <ul class="bc-skills"><li>Modern Styles</li><li>Skin Fade</li><li>Creative Cuts</li></ul>
+              <button class="btn-primary-gold bc-book" onclick="bookBarber('Ahmad')">Book Ahmad</button>
+            </div>
+          </div>
+        </div>
+        <div class="barber-card reveal reveal-d3">
+          <div class="bc-inner">
+            <div class="bc-front">
+              <div class="bc-avatar">A</div>
+              <h3 class="display bc-name">Abrar</h3>
+              <span class="label bc-role">Style Specialist</span>
+            </div>
+            <div class="bc-back">
+              <h3 class="display bc-name" style="color:var(--gold)">Abrar</h3>
+              <div class="bc-stars">★★★★☆</div>
+              <ul class="bc-skills"><li>Curly &amp; Afro</li><li>French Crop</li><li>Hair Design</li></ul>
+              <button class="btn-primary-gold bc-book" onclick="bookBarber('Abrar')">Book Abrar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       STYLES
+  ============================================================ -->
+  <section id="styles" class="section-styles">
+    <div class="section-inner">
+      <div class="section-header">
+        <span class="label reveal">Hairstyles</span>
+        <h2 class="display reveal reveal-d1">Style &amp; Price</h2>
+        <p class="reveal reveal-d2">Nine signature cuts. Click any style to see details and book.</p>
+      </div>
+      <div class="filter-row reveal reveal-d3">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="classic">Classic</button>
+        <button class="filter-btn" data-filter="modern">Modern</button>
+        <button class="filter-btn" data-filter="fade">Fade</button>
+      </div>
+      <div class="styles-grid" id="stylesGrid">
+        <div class="style-card reveal" data-cat="modern"  onclick="openModal('Afro',      'RM 30.00','images/afro.jpg',     4.5,'Afro is derived from the term Afro-American. A natural hairstyle with volume and character.')">
+          <div class="sc-img"><img src="images/afro.jpg"       alt="Afro"       loading="lazy" onerror="this.style.display='none'"></div>
+          <div class="sc-info"><h3>Afro</h3>       <span>RM 30.00</span></div>
+        </div>
+        <div class="style-card reveal reveal-d1" data-cat="classic" onclick="openModal('Bowl',      'RM 25.00','images/bowl.jpg',     4,'A practical low-maintenance cut that works for all hair types and face shapes.')">
+          <div class="sc-img"><img src="images/bowl.jpg"       alt="Bowl"       loading="lazy" onerror="this.style.display='none'"></div>
+          <div class="sc-info"><h3>Bowl</h3>       <span>RM 25.00</span></div>
+        </div>
+        <div class="style-card reveal reveal-d2" data-cat="classic" onclick="openModal('Crew',      'RM 15.00','images/crew.jpg',     5,'An excellent option for diamond faces — extra length on top with a mid-level fade.')">
+          <div class="sc-img"><img src="images/crew.jpg"       alt="Crew"       loading="lazy" onerror="this.style.display='none'"></div>
+          <div class="sc-info"><h3>Crew</h3>       <span>RM 15.00</span></div>
+        </div>
+        <div class="style-card reveal" data-cat="modern"  onclick="openModal('Curly',     'RM 20.00','images/curly.jpg',    4.5,'Volume-boosting style that gives your hair a rich and thick look.')">
+          <div class="sc-img"><img src="images/curly.jpg"      alt="Curly"      loading="lazy" onerror="this.style.display='none'"></div>
+          <div class="sc-info"><h3>Curly</h3>      <span>RM 20.00</span></div>
+        </div>
+        <div class="style-card reveal reveal-d1" data-cat="classic" onclick="openModal('Curtain',   'RM 20.00','images/curtain.jpg',  4,'Suits all hair types and face shapes — straight or curly, round or square.')">
+          <div class="sc-img"><img src="images/curtain.jpg"    alt="Curtain"    loading="lazy" onerror="this.style.display='none'"></div>
+          <div class="sc-info"><h3>Curtain</h3>    <span>RM 20.00</span></div>
+        </div>
+        <div class="style-card reveal reveal-d2" data-cat="fade"    onclick="openModal('French Crop','RM 25.00','images/frenchcrop.jpg',5,'Highly adaptable to various face shapes and hair types.')">
+          <div class="sc-img"><img src="images/frenchcrop.jpg" alt="French Crop" loading="lazy" onerror="this.style.display='none'"></div>
+          <div class="sc-info"><h3>French Crop</h3><span>RM 25.00</span></div>
+        </div>
+        <div class="style-card reveal" data-cat="fade"    onclick="openModal('High Fade', 'RM 25.00','images/highfade.jpg', 4.5,'High-contrast look focusing attention upward — ideal for highlighting facial features.')">
+          <div class="sc-img"><img src="images/highfade.jpg"   alt="High Fade"  loading="lazy" onerror="this.style.display='none'"></div>
+          <div class="sc-info"><h3>High Fade</h3>  <span>RM 25.00</span></div>
+        </div>
+        <div class="style-card reveal reveal-d1" data-cat="fade"    onclick="openModal('Low Fade',  'RM 25.00','images/lowfade.jpg',  4.5,'Top length blends naturally with the fade. Visually slims and lengthens the face.')">
+          <div class="sc-img"><img src="images/lowfade.jpg"    alt="Low Fade"   loading="lazy" onerror="this.style.display='none'"></div>
+          <div class="sc-info"><h3>Low Fade</h3>   <span>RM 25.00</span></div>
+        </div>
+        <div class="style-card reveal reveal-d2" data-cat="modern"  onclick="openModal('Mullet',    'RM 30.00','images/mullet.jpg',   5,'Shorter sides and top, long backs — can be curly, wavy or worked into fades.')">
+          <div class="sc-img"><img src="images/mullet.jpg"     alt="Mullet"     loading="lazy" onerror="this.style.display='none'"></div>
+          <div class="sc-info"><h3>Mullet</h3>     <span>RM 30.00</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Style modal -->
+  <div class="modal-overlay" id="styleOverlay" onclick="closeModal(event)">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <img id="mImg" src="" alt="" class="modal-img" onerror="this.style.display='none'">
+      <div class="modal-body">
+        <h2 class="display modal-name" id="mName"></h2>
+        <div class="modal-stars" id="mStars"></div>
+        <p class="modal-desc muted" id="mDesc"></p>
+        <div class="modal-price" id="mPrice"></div>
+        <button class="btn-primary-gold" style="width:100%;border:none;cursor:pointer;"
+          onclick="closeModal();document.getElementById('booking').scrollIntoView({behavior:'smooth'})">
+          Book This Style
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       BOOKING
+  ============================================================ -->
+  <section id="booking" class="section-booking">
+    <div class="section-inner">
+      <div class="section-header">
+        <span class="label reveal">Reservations</span>
+        <h2 class="display reveal reveal-d1">Book Your Visit</h2>
+        <p class="reveal reveal-d2">Reserve your appointment in three simple steps.</p>
+      </div>
+      <div class="wizard reveal reveal-d3">
+        <!-- Progress -->
+        <div class="wiz-progress">
+          <div class="wiz-step-wrap active" id="wsp1">
+            <div class="wiz-dot">1</div><span>Barber</span>
+          </div>
+          <div class="wiz-line" id="wl1"></div>
+          <div class="wiz-step-wrap" id="wsp2">
+            <div class="wiz-dot">2</div><span>Details</span>
+          </div>
+          <div class="wiz-line" id="wl2"></div>
+          <div class="wiz-step-wrap" id="wsp3">
+            <div class="wiz-dot">3</div><span>Confirm</span>
+          </div>
+        </div>
+
+        <!-- Step 1 -->
+        <div class="wiz-panel" id="wp1">
+          <h3 class="display wiz-title">Choose Your Barber</h3>
+          <div class="booking-barbers">
+            <button class="booking-barber-btn" data-barber="Aliff"  onclick="selectBarber(this)">
+              <div class="bb-av">A</div>
+              <div class="bb-name">Aliff</div>
+              <div class="bb-role">Senior Barber</div>
+            </button>
+            <button class="booking-barber-btn" data-barber="Ahmad"  onclick="selectBarber(this)">
+              <div class="bb-av bb-av--gold">A</div>
+              <div class="bb-name">Ahmad</div>
+              <div class="bb-role">Head Barber</div>
+            </button>
+            <button class="booking-barber-btn" data-barber="Abrar"  onclick="selectBarber(this)">
+              <div class="bb-av">A</div>
+              <div class="bb-name">Abrar</div>
+              <div class="bb-role">Style Specialist</div>
+            </button>
+          </div>
+          <button class="btn-primary-gold" style="width:100%;border:none;cursor:pointer;" onclick="wizNext(1)">Continue &rarr;</button>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="wiz-panel" id="wp2" style="display:none">
+          <h3 class="display wiz-title">Your Details</h3>
+          <div class="field">
+            <input type="text"  id="bName" placeholder=" " required>
+            <label for="bName">Your Name</label>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--s2)">
+            <div class="field">
+              <input type="date" id="bDate" placeholder=" " required>
+              <label for="bDate">Date</label>
+            </div>
+            <div class="field">
+              <input type="time" id="bTime" placeholder=" " required>
+              <label for="bTime">Time</label>
+            </div>
+          </div>
+          <div style="display:flex;gap:var(--s2)">
+            <button class="btn-ghost" style="cursor:pointer;" onclick="wizBack(2)">&larr; Back</button>
+            <button class="btn-primary-gold" style="flex:1;border:none;cursor:pointer;" onclick="wizNext(2)">Review &rarr;</button>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="wiz-panel" id="wp3" style="display:none">
+          <h3 class="display wiz-title">Confirm Booking</h3>
+          <div class="wiz-summary" id="wSummary"></div>
+          <div class="feedback" id="bFeedback"></div>
+          <div style="display:flex;gap:var(--s2);margin-top:var(--s3)">
+            <button class="btn-ghost" style="cursor:pointer;" onclick="wizBack(3)">&larr; Back</button>
+            <button class="btn-primary-gold" id="bSubmit" style="flex:1;border:none;cursor:pointer;" onclick="submitBooking()">Confirm Booking</button>
+          </div>
+        </div>
+
+        <!-- Success -->
+        <div class="wiz-panel" id="wpDone" style="display:none;text-align:center;padding:var(--s8) 0">
+          <svg width="56" height="56" viewBox="0 0 56 56">
+            <circle cx="28" cy="28" r="26" fill="none" stroke="var(--gold)" stroke-width="1.5" class="svg-circle"/>
+            <path d="M16 29l8 8 16-16" fill="none" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round" class="svg-check"/>
+          </svg>
+          <h3 class="display" style="font-size:2rem;letter-spacing:0.06em;margin:var(--s3) 0 var(--s1);color:var(--gold)">Booking Confirmed</h3>
+          <p class="muted" style="font-size:0.875rem">We'll see you soon.</p>
+          <div class="wiz-summary" id="wSuccessSummary" style="margin-top:var(--s4)"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CONTACT
+  ============================================================ -->
+  <section id="contact" class="section-contact">
+    <div class="section-inner">
+      <div class="contact-grid">
+        <!-- Left: info -->
+        <div class="contact-info reveal">
+          <span class="label">Get In Touch</span>
+          <h2 class="display" style="font-size:clamp(2rem,5vw,3.5rem);line-height:1.05;margin:var(--s2) 0 var(--s4)">Let's Talk.</h2>
+          <div class="contact-details">
+            <div class="contact-item">
+              <i class="fa-brands fa-whatsapp contact-icon"></i>
+              <div>
+                <div class="contact-label">WhatsApp</div>
+                <a href="http://wa.me/601121206379" class="contact-value">+60 11-2120 6379</a>
+              </div>
+            </div>
+            <div class="contact-item">
+              <i class="fa-brands fa-instagram contact-icon"></i>
+              <div>
+                <div class="contact-label">Instagram</div>
+                <a href="https://www.instagram.com/jihadbarbershop/" class="contact-value">@jihadbarbershop</a>
+              </div>
+            </div>
+            <div class="contact-item">
+              <i class="fa-brands fa-facebook contact-icon"></i>
+              <div>
+                <div class="contact-label">Facebook</div>
+                <a href="https://www.facebook.com/jihadbarbershopofficial" class="contact-value">Jihad Barbershop Official</a>
+              </div>
+            </div>
+          </div>
+          <div class="hours-block">
+            <div class="hours-label">Opening Hours</div>
+            <div class="hours-row"><span>Monday</span><span>5:30 PM – 11:30 PM</span></div>
+            <div class="hours-row"><span>Tuesday – Thursday</span><span>2:00 – 11:30 PM</span></div>
+            <div class="hours-row"><span>Friday</span><span>3:00 – 11:00 PM</span></div>
+            <div class="hours-row"><span>Saturday</span><span>2:30 – 10:00 PM</span></div>
+            <div class="hours-row"><span>Sunday</span><span>2:30 – 8:00 PM</span></div>
+            <div class="hours-note">Prayer break 7:00 – 8:00 PM daily</div>
+          </div>
+        </div>
+        <!-- Right: form -->
+        <div class="contact-form-wrap reveal reveal-d1">
+          <form id="contactForm" novalidate>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--s2)">
+              <div class="field">
+                <input type="text"  id="cFirst" placeholder=" " required>
+                <label for="cFirst">First Name</label>
+                <span class="field-err" id="cFirstErr"></span>
+              </div>
+              <div class="field">
+                <input type="text"  id="cLast"  placeholder=" " required>
+                <label for="cLast">Last Name</label>
+                <span class="field-err" id="cLastErr"></span>
+              </div>
+            </div>
+            <div class="field">
+              <input type="email" id="cEmail" placeholder=" " required>
+              <label for="cEmail">Email Address</label>
+              <span class="field-err" id="cEmailErr"></span>
+            </div>
+            <div class="field">
+              <textarea id="cMsg" placeholder=" " required rows="5"></textarea>
+              <label for="cMsg">Message</label>
+              <span class="field-err" id="cMsgErr"></span>
+            </div>
+            <div class="feedback" id="cFeedback" style="display:none"></div>
+            <button type="submit" class="btn-primary-gold" style="width:100%;border:none;cursor:pointer;" id="cSubmit">
+              Send Message
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       AUTH MODAL
+  ============================================================ -->
+  <div id="authOverlay" onclick="if(event.target===this)closeAuth()">
+    <div class="auth-panel" id="authPanel">
+      <button class="auth-close" onclick="closeAuth()" aria-label="Close">&times;</button>
+      <div class="auth-logo">
+        <span style="font-family:var(--font-display);font-size:1.5rem;letter-spacing:0.12em;color:var(--gold)">JIHAD BARBER</span>
+      </div>
+
+      <!-- Tabs -->
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tabLogin"  onclick="switchTab('login')">Sign In</button>
+        <button class="auth-tab"        id="tabReg"    onclick="switchTab('register')">Register</button>
+      </div>
+
+      <!-- Login -->
+      <div id="formLogin">
+        <div class="field"><input type="text" id="lUser" placeholder=" " autocomplete="username"><label for="lUser">Username</label></div>
+        <div class="field"><input type="password" id="lPass" placeholder=" " autocomplete="current-password"><label for="lPass">Password</label></div>
+        <div class="feedback" id="lFeedback" style="display:none"></div>
+        <button class="btn-primary-gold" style="width:100%;border:none;cursor:pointer;margin-top:var(--s2)" onclick="doLogin()">Sign In</button>
+        <p class="auth-switch">No account? <button class="auth-link" onclick="switchTab('register')">Register</button></p>
+      </div>
+
+      <!-- Register -->
+      <div id="formReg" style="display:none">
+        <div class="field"><input type="text" id="rUser" placeholder=" " autocomplete="username"><label for="rUser">Username</label></div>
+        <div class="field"><input type="email" id="rEmail" placeholder=" " autocomplete="email"><label for="rEmail">Email</label></div>
+        <div class="field"><input type="password" id="rPass" placeholder=" " autocomplete="new-password"><label for="rPass">Password</label></div>
+        <div class="feedback" id="rFeedback" style="display:none"></div>
+        <button class="btn-primary-gold" style="width:100%;border:none;cursor:pointer;margin-top:var(--s2)" onclick="doRegister()">Create Account</button>
+        <p class="auth-switch">Have an account? <button class="auth-link" onclick="switchTab('login')">Sign In</button></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer class="site-footer">
+    <div class="section-inner">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div style="font-family:var(--font-display);font-size:1.75rem;letter-spacing:0.12em;color:var(--gold);margin-bottom:var(--s2)">JIHAD BARBER</div>
+          <p class="footer-tagline">Premium Grooming Studio</p>
+          <p class="footer-copy">&copy; 2024 Jihad Barbershop.<br>All rights reserved.</p>
+        </div>
+        <div class="footer-col">
+          <div class="footer-col-label">Navigate</div>
+          <ul class="footer-list">
+            <li><a href="#barbers">Barbers</a></li>
+            <li><a href="#styles">Styles &amp; Prices</a></li>
+            <li><a href="#booking">Book Now</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <div class="footer-col-label">Connect</div>
+          <div class="footer-social">
+            <a href="https://www.facebook.com/jihadbarbershopofficial" class="fsoc" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="https://www.instagram.com/jihadbarbershop/"       class="fsoc" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="http://wa.me/601121206379"                        class="fsoc" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bar">
+        <span class="footer-bar-text">Crafted with care · Gransazer</span>
+        <span class="footer-bar-gold">Jihad Barbershop &mdash; Since 2024</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to top -->
+  <button id="backTop" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <!-- Content injected by tasks below -->
+
+  <script>
+    const state = { selectedBarber: null };
+
+    /* ---- BOOKING ---- */
+    (function () {
+      let step = 1;
+
+      window.selectBarber = function (btn) {
+        document.querySelectorAll('.booking-barber-btn').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        state.selectedBarber = btn.dataset.barber;
+      };
+
+      function setStep(n) {
+        step = n;
+        [1,2,3,'Done'].forEach(i => {
+          const el = document.getElementById('wp' + i);
+          if (el) el.style.display = 'none';
+        });
+        const panel = n === 'done' ? document.getElementById('wpDone') : document.getElementById('wp' + n);
+        if (panel) panel.style.display = '';
+
+        [1,2,3].forEach(i => {
+          const wrap = document.getElementById('wsp' + i);
+          const line = document.getElementById('wl' + i);
+          if (wrap) { wrap.classList.remove('active','done'); if (i < n) wrap.classList.add('done'); else if (i === n) wrap.classList.add('active'); }
+          if (line) line.classList.toggle('active', i < n);
+        });
+      }
+
+      window.wizNext = function (from) {
+        if (from === 1) {
+          if (!state.selectedBarber) { alert('Please select a barber.'); return; }
+        }
+        if (from === 2) {
+          const name = document.getElementById('bName').value.trim();
+          const date = document.getElementById('bDate').value;
+          const time = document.getElementById('bTime').value;
+          if (!name || !date || !time) { alert('Please fill in all fields.'); return; }
+          document.getElementById('wSummary').innerHTML =
+            `<p><strong>Barber:</strong> ${state.selectedBarber}</p>
+             <p><strong>Name:</strong>   ${name}</p>
+             <p><strong>Date:</strong>   ${date}</p>
+             <p><strong>Time:</strong>   ${time}</p>`;
+        }
+        setStep(from + 1);
+      };
+
+      window.wizBack = function (from) { setStep(from - 1); };
+
+      window.submitBooking = function () {
+        const btn = document.getElementById('bSubmit');
+        const fb  = document.getElementById('bFeedback');
+        btn.disabled = true;
+        btn.textContent = 'Submitting…';
+        fb.style.display = 'none';
+
+        const name = document.getElementById('bName').value.trim();
+        const date = document.getElementById('bDate').value;
+        const time = document.getElementById('bTime').value;
+        const body = `Name=${encodeURIComponent(name)}&Date=${encodeURIComponent(date)}&Time=${encodeURIComponent(time)}&Barber=${encodeURIComponent(state.selectedBarber)}`;
+
+        fetch('https://script.google.com/macros/s/AKfycbzcUeaTICDKVT6uCDIATNwvllS_EOMlk9TONZp_VYUWq-BIqoAuKB0e87PaPXWaw-ajSQ/exec', {
+          redirect: 'follow', method: 'POST', body,
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        })
+        .then(() => {
+          document.getElementById('wSuccessSummary').innerHTML = document.getElementById('wSummary').innerHTML;
+          setStep('done');
+          setTimeout(() => {
+            setStep(1);
+            document.querySelectorAll('.booking-barber-btn').forEach(b => b.classList.remove('selected'));
+            state.selectedBarber = null;
+            ['bName','bDate','bTime'].forEach(id => document.getElementById(id).value = '');
+            btn.disabled = false; btn.textContent = 'Confirm Booking';
+          }, 6000);
+        })
+        .catch(() => {
+          fb.textContent = 'Unable to submit. Please try again or contact us directly.';
+          fb.className = 'feedback err';
+          fb.style.display = 'block';
+          btn.disabled = false; btn.textContent = 'Confirm Booking';
+        });
+      };
+    })();
+
+    /* ---- STYLES ---- */
+    (function () {
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          const f = btn.dataset.filter;
+          document.querySelectorAll('.style-card').forEach(c => {
+            c.classList.toggle('hidden', f !== 'all' && c.dataset.cat !== f);
+          });
+        });
+      });
+    })();
+
+    function openModal(name, price, img, rating, desc) {
+      document.getElementById('mName').textContent  = name;
+      document.getElementById('mPrice').textContent = price;
+      document.getElementById('mDesc').textContent  = desc;
+      const mImg = document.getElementById('mImg');
+      mImg.style.display = '';
+      mImg.src = img;
+      mImg.alt = name;
+      const full = Math.floor(rating), half = rating % 1 >= 0.5;
+      document.getElementById('mStars').textContent =
+        '★'.repeat(full) + (half ? '½' : '') + '☆'.repeat(5 - full - (half ? 1 : 0));
+      document.getElementById('styleOverlay').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeModal(e) {
+      if (e && e.target !== document.getElementById('styleOverlay') && !e.target.classList.contains('modal-close')) return;
+      document.getElementById('styleOverlay').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    /* ---- BARBERS ---- */
+    function bookBarber(name) {
+      state.selectedBarber = name;
+      document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+      setTimeout(() => {
+        document.querySelectorAll('.booking-barber-btn').forEach(b => {
+          b.classList.toggle('selected', b.dataset.barber === name);
+        });
+      }, 700);
+    }
+
+    /* ---- HERO ---- */
+    (function () {
+      // Hero title slide-in (independent of scroll reveal)
+      const triggerHeroTitle = () => {
+        setTimeout(() => document.getElementById('htSolid').classList.add('in'), 200);
+        setTimeout(() => document.getElementById('htOutline').classList.add('in'), 380);
+      };
+      if (sessionStorage.getItem('plDone')) {
+        triggerHeroTitle();
+      } else {
+        // Fire after preloader exits (~1.3s: 75ms×~12 ticks + 350ms delay + 400ms offset)
+        setTimeout(triggerHeroTitle, 1400);
+      }
+
+      // Typing
+      const el = document.getElementById('typingEl');
+      const phrases = ['Premium Grooming · Expert Craft', 'Your Style · Our Passion', 'Walk In. Walk Out. Confident.'];
+      let pi = 0, ci = 0, del = false;
+      function type() {
+        const ph = phrases[pi];
+        if (!del) { el.textContent = ph.slice(0, ++ci); if (ci === ph.length) { del = true; setTimeout(type, 1600); return; } }
+        else { el.textContent = ph.slice(0, --ci); if (ci === 0) { del = false; pi = (pi + 1) % phrases.length; } }
+        setTimeout(type, del ? 35 : 65);
+      }
+      setTimeout(type, 900);
+
+      // Stat counters
+      document.addEventListener('DOMContentLoaded', () => {
+        const nums = document.querySelectorAll('.stat-n');
+        const obs = new IntersectionObserver(entries => {
+          if (!entries[0].isIntersecting) return;
+          nums.forEach(n => {
+            const target = +n.dataset.target;
+            let v = 0;
+            const step = target / 35;
+            const t = setInterval(() => {
+              v = Math.min(v + step, target);
+              n.textContent = Math.floor(v) + (target === 9 ? '+' : '');
+              if (v >= target) clearInterval(t);
+            }, 28);
+          });
+          obs.disconnect();
+        }, { threshold: 0.6 });
+        const stats = document.querySelector('.hero-stats');
+        if (stats) obs.observe(stats);
+      });
+
+      // Subtle mouse shift on hero body only
+      const body = document.querySelector('.hero-body');
+      document.addEventListener('mousemove', e => {
+        if (!body) return;
+        const x = (e.clientX / innerWidth  - 0.5) * 8;
+        const y = (e.clientY / innerHeight - 0.5) * 4;
+        body.style.transform = `translate(${x}px,${y}px)`;
+      });
+
+      // Canvas: minimal drifting dots — restrained
+      const canvas = document.getElementById('heroCanvas');
+      const ctx = canvas.getContext('2d');
+      function resize() { canvas.width = canvas.offsetWidth; canvas.height = canvas.offsetHeight; }
+      resize();
+      window.addEventListener('resize', resize);
+
+      const pts = Array.from({ length: 40 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 1.2 + 0.3,
+        vy: -(Math.random() * 0.25 + 0.08),
+        a: Math.random() * 0.18 + 0.04,
+        da: (Math.random() - 0.5) * 0.002,
+      }));
+
+      let heroVis = true;
+      new IntersectionObserver(e => heroVis = e[0].isIntersecting).observe(document.getElementById('home'));
+
+      (function draw() {
+        requestAnimationFrame(draw);
+        if (!heroVis) return;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pts.forEach(p => {
+          p.y += p.vy;
+          p.a = Math.max(0.02, Math.min(0.22, p.a + p.da));
+          if (p.y < -4) { p.y = canvas.height + 4; p.x = Math.random() * canvas.width; }
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(184,149,42,${p.a})`;
+          ctx.fill();
+        });
+      })();
+    })();
+
+    /* ---- NAVBAR ---- */
+    (function () {
+      const nav     = document.getElementById('navbar');
+      const links   = document.querySelectorAll('.nav-link');
+      const burger  = document.getElementById('navBurger');
+      const menu    = document.getElementById('mobileMenu');
+      const close   = document.getElementById('mobileClose');
+      const mLinks  = document.querySelectorAll('.mobile-link');
+
+      window.addEventListener('scroll', () => {
+        nav.classList.toggle('scrolled', scrollY > 72);
+        const bt = document.getElementById('backTop');
+        if (bt) bt.classList.toggle('visible', scrollY > 400);
+      });
+
+      burger.addEventListener('click', () => menu.classList.add('open'));
+      close.addEventListener('click',  () => menu.classList.remove('open'));
+      mLinks.forEach(l => l.addEventListener('click', () => menu.classList.remove('open')));
+
+      // Active link
+      document.addEventListener('DOMContentLoaded', () => {
+        const sects = document.querySelectorAll('section[id]');
+        const obs = new IntersectionObserver(entries => {
+          entries.forEach(e => {
+            if (e.isIntersecting) {
+              const id = e.target.id;
+              links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + id));
+            }
+          });
+        }, { threshold: 0.35 });
+        sects.forEach(s => obs.observe(s));
+      });
+    })();
+
+    /* ---- PRELOADER ---- */
+    (function () {
+      const word = 'JIHAD BARBER';
+      const wm = document.getElementById('plWordmark');
+      word.split('').forEach((ch, i) => {
+        const s = document.createElement('span');
+        s.textContent = ch === ' ' ? ' ' : ch;
+        s.style.animationDelay = (i * 0.05 + 0.05) + 's';
+        wm.appendChild(s);
+      });
+
+      if (sessionStorage.getItem('plDone')) {
+        document.getElementById('preloader').style.display = 'none';
+        return;
+      }
+
+      const bar = document.getElementById('plBar');
+      const pct = document.getElementById('plPct');
+      let p = 0;
+      const t = setInterval(() => {
+        p += Math.random() * 14 + 4;
+        if (p >= 100) {
+          p = 100;
+          clearInterval(t);
+          bar.style.width = '100%';
+          pct.textContent = '100%';
+          setTimeout(() => {
+            const pl = document.getElementById('preloader');
+            pl.classList.add('exit');
+            sessionStorage.setItem('plDone', '1');
+            setTimeout(() => pl.remove(), 800);
+          }, 350);
+          return;
+        }
+        bar.style.width = p + '%';
+        pct.textContent = Math.floor(p) + '%';
+      }, 75);
+    })();
+
+    /* ---- CURSOR ---- */
+    (function () {
+      const dot  = document.getElementById('cursorDot');
+      const ring = document.getElementById('cursorRing');
+      let rx = 0, ry = 0;
+
+      document.addEventListener('mousemove', e => {
+        dot.style.left = e.clientX + 'px';
+        dot.style.top  = e.clientY + 'px';
+      });
+
+      (function trackRing() {
+        const pos = { x: parseFloat(dot.style.left) || 0, y: parseFloat(dot.style.top) || 0 };
+        rx += (pos.x - rx) * 0.14;
+        ry += (pos.y - ry) * 0.14;
+        ring.style.left = rx + 'px';
+        ring.style.top  = ry + 'px';
+        requestAnimationFrame(trackRing);
+      })();
+
+      function addGrow(sel) {
+        document.querySelectorAll(sel).forEach(el => {
+          el.addEventListener('mouseenter', () => ring.classList.add('grow'));
+          el.addEventListener('mouseleave', () => ring.classList.remove('grow'));
+        });
+      }
+      // Applied after DOM ready
+      document.addEventListener('DOMContentLoaded', () => {
+        addGrow('a, button, .style-card, .barber-card, .filter-btn, .booking-barber-btn, .fsoc, .auth-tab, .contact-value');
+      });
+    })();
+
+    /* ---- AUTH ---- */
+    (function () {
+      const overlay = document.getElementById('authOverlay');
+
+      window.openAuth  = function (tab) { overlay.classList.add('open'); document.body.style.overflow = 'hidden'; if (tab) switchTab(tab); };
+      window.closeAuth = function ()    { overlay.classList.remove('open'); document.body.style.overflow = ''; };
+
+      window.switchTab = function (tab) {
+        const isLogin = tab === 'login';
+        document.getElementById('tabLogin').classList.toggle('active', isLogin);
+        document.getElementById('tabReg').classList.toggle('active', !isLogin);
+        document.getElementById('formLogin').style.display = isLogin ? '' : 'none';
+        document.getElementById('formReg').style.display   = isLogin ? 'none' : '';
+        ['lFeedback','rFeedback'].forEach(id => { const el = document.getElementById(id); el.style.display = 'none'; el.textContent = ''; });
+      };
+
+      function fb(id, msg, isErr) {
+        const el = document.getElementById(id);
+        el.textContent = msg;
+        el.className = 'feedback ' + (isErr ? 'err' : 'ok');
+        el.style.display = 'block';
+      }
+
+      window.doLogin = function () {
+        const u = document.getElementById('lUser').value.trim();
+        const p = document.getElementById('lPass').value;
+        if (!u || !p) { fb('lFeedback', 'Please fill in all fields.', true); return; }
+        const stored = JSON.parse(localStorage.getItem('jb_users') || '{}');
+        if (!stored[u] || stored[u].password !== p) { fb('lFeedback', 'Incorrect username or password.', true); return; }
+        localStorage.setItem('jb_session', JSON.stringify({ username: u, email: stored[u].email }));
+        fb('lFeedback', 'Welcome back, ' + u + '!', false);
+        updateAuthBtn(u);
+        setTimeout(closeAuth, 1200);
+      };
+
+      window.doRegister = function () {
+        const u  = document.getElementById('rUser').value.trim();
+        const em = document.getElementById('rEmail').value.trim();
+        const p  = document.getElementById('rPass').value;
+        if (!u || !em || !p) { fb('rFeedback', 'Please fill in all fields.', true); return; }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { fb('rFeedback', 'Enter a valid email.', true); return; }
+        if (p.length < 6) { fb('rFeedback', 'Password must be at least 6 characters.', true); return; }
+        const stored = JSON.parse(localStorage.getItem('jb_users') || '{}');
+        if (stored[u]) { fb('rFeedback', 'Username already taken.', true); return; }
+        stored[u] = { email: em, password: p };
+        localStorage.setItem('jb_users', JSON.stringify(stored));
+        localStorage.setItem('jb_session', JSON.stringify({ username: u, email: em }));
+        fb('rFeedback', 'Account created. Welcome, ' + u + '!', false);
+        updateAuthBtn(u);
+        setTimeout(closeAuth, 1200);
+      };
+
+      function updateAuthBtn(username) {
+        const btn     = document.getElementById('navAuthBtn');
+        const icon    = document.getElementById('navProfileImg');
+        const initial = document.getElementById('navInitial');
+        if (!btn) return;
+        btn.title = username ? 'Signed in as ' + username : 'Sign In';
+        if (username) {
+          icon.style.display    = 'none';
+          initial.textContent   = username[0].toUpperCase();
+          initial.style.display = '';
+          btn.style.borderColor = 'var(--gold)';
+        } else {
+          icon.style.display    = '';
+          initial.style.display = 'none';
+          btn.style.borderColor = '';
+        }
+      }
+
+      // Restore session on load
+      document.addEventListener('DOMContentLoaded', () => {
+        const sess = JSON.parse(localStorage.getItem('jb_session') || 'null');
+        if (sess) updateAuthBtn(sess.username);
+        const btn = document.getElementById('navAuthBtn');
+        if (btn) btn.addEventListener('click', () => {
+          const s = JSON.parse(localStorage.getItem('jb_session') || 'null');
+          if (s) {
+            if (confirm('Sign out of ' + s.username + '?')) {
+              localStorage.removeItem('jb_session');
+              updateAuthBtn(null);
+            }
+          } else { openAuth('login'); }
+        });
+      });
+
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAuth(); });
+    })();
+
+    /* ---- CONTACT FORM ---- */
+    (function () {
+      const form  = document.getElementById('contactForm');
+      const btn   = document.getElementById('cSubmit');
+      const fb    = document.getElementById('cFeedback');
+
+      function val(id, errId, msg) {
+        const el = document.getElementById(id);
+        const err = document.getElementById(errId);
+        if (!el.value.trim()) { err.textContent = msg; return false; }
+        if (id === 'cEmail' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim())) { err.textContent = 'Enter a valid email address.'; return false; }
+        err.textContent = ''; return true;
+      }
+
+      form.addEventListener('submit', e => {
+        e.preventDefault();
+        const ok = [
+          val('cFirst', 'cFirstErr', 'First name is required.'),
+          val('cLast',  'cLastErr',  'Last name is required.'),
+          val('cEmail', 'cEmailErr', 'Email is required.'),
+          val('cMsg',   'cMsgErr',   'Message is required.'),
+        ].every(Boolean);
+        if (!ok) return;
+
+        btn.disabled = true; btn.textContent = 'Sending…'; fb.style.display = 'none';
+
+        const first = document.getElementById('cFirst').value.trim();
+        const last  = document.getElementById('cLast').value.trim();
+        const email = document.getElementById('cEmail').value.trim();
+        const msg   = document.getElementById('cMsg').value.trim();
+        const body  = `FirstName=${encodeURIComponent(first)}&LastName=${encodeURIComponent(last)}&Email=${encodeURIComponent(email)}&Message=${encodeURIComponent(msg)}`;
+
+        fetch('https://script.google.com/macros/s/AKfycbwgdVwtwKflGqPaRcNMTj4TU7wjqiWbcwiuuaLkBxR6zEJLktn0vxNsVZh1T-Dm1IX4/exec', {
+          redirect: 'follow', method: 'POST', body,
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        })
+        .then(() => {
+          fb.textContent = 'Message sent. We\'ll be in touch soon.';
+          fb.className = 'feedback ok';
+          fb.style.display = 'block';
+          form.reset();
+          btn.disabled = false; btn.textContent = 'Send Message';
+        })
+        .catch(() => {
+          fb.textContent = 'Unable to send. Try WhatsApp or contact us directly.';
+          fb.className = 'feedback err';
+          fb.style.display = 'block';
+          btn.disabled = false; btn.textContent = 'Send Message';
+        });
+      });
+
+      // Live validation on blur
+      [['cFirst','cFirstErr','First name is required.'],['cLast','cLastErr','Last name is required.'],
+       ['cEmail','cEmailErr','Email is required.'],['cMsg','cMsgErr','Message is required.']].forEach(([id,errId,msg]) => {
+        document.getElementById(id).addEventListener('blur', () => val(id, errId, msg));
+        document.getElementById(id).addEventListener('input', () => { document.getElementById(errId).textContent = ''; });
+      });
+    })();
+
+    /* ---- SCROLL REVEAL ---- */
+    document.addEventListener('DOMContentLoaded', () => {
+      const obs = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+      }, { threshold: 0.12 });
+      document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+    });
+</script>
+</body>
+</html>
