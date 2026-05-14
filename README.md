@@ -1,62 +1,41 @@
-# Jihad Barbershop — Official Website
+# Jihad Barbershop
 
-> A cinematic, single-page barbershop website built as a portfolio showcase project. Dark luxury gold aesthetic, maximum animations, Google Sheets backend integration.
+> Single-page portfolio website for a premium barbershop — built as a Web Technology academic project.
 
----
-
-## Live Demo
-
-> Hosted on [W3Spaces](https://homepagewebs.w3spaces.com/) · Open `index.html` locally for full experience
+**Live demo:** open `index.html` locally or deploy to any static host.
 
 ---
 
 ## Preview
 
 ```
-┌─────────────────────────────────────────────────────────────┐
-│  ██████████████████████████████████████████████████████████ │
-│  █                                                        █ │
-│  █           J I H A D                                    █ │
-│  █          ▒▒▒▒▒▒▒▒▒▒                                    █ │
-│  █           B A R B E R                                  █ │
-│  █                                                        █ │
-│  █    [ Book Appointment ]    [ Explore Styles ]          █ │
-│  █                                                        █ │
-│  █      3 Barbers    9+ Cuts    7 Days                    █ │
-│  ██████████████████████████████████████████████████████████ │
-└─────────────────────────────────────────────────────────────┘
+┌──────────────────────────────────────────────────────────┐
+│                                                          │
+│   J I H A D          (gold particle canvas)              │
+│   B A R B E R                                            │
+│                                                          │
+│   [ Book Now ]   [ Explore Styles ]                      │
+│                                                          │
+│    3 Barbers     9+ Cuts     7 Days                      │
+│                                                          │
+└──────────────────────────────────────────────────────────┘
 ```
 
 ---
 
 ## Features
 
-### Cinematic Experience
-- **Preloader** — letter-by-letter logo reveal with animated gold progress bar
-- **Custom Cursor** — gold dot + trailing ring, scales on interactive elements
-- **Parallax Hero** — mouse-tracked 3D depth on title, gold particle canvas background
-- **Scroll Reveals** — every section animates in with `IntersectionObserver` stagger
-
-### Pages → One Scroll Journey
-
-| Section | Highlight |
-|---------|-----------|
-| Hero | Split text entrance · typing tagline · animated stat counters |
-| Barbers | 3D CSS flip cards revealing specialties + direct booking CTA |
-| Style & Price | Filter tabs · quick-view modal · gold hover glow on all 9 styles |
-| Booking | 3-step wizard → Google Sheets · animated success checkmark |
-| Contact | Split layout · floating label inputs · live validation → Google Sheets |
-| Auth | Slide-in overlay modal · Login + Register tabs · localStorage |
-
-### Technical Highlights
-- Glassmorphism navbar that transforms on scroll (`backdrop-filter`)
-- 3D card flip effect (`transform-style: preserve-3d`)
-- Multi-step booking wizard with JS state machine
-- Gold sparkle particle system via `<canvas>` + `requestAnimationFrame`
-- Magnetic button hover effect
-- Animated SVG checkmark on form success
-- Fully responsive from 375px → 1440px+
-- `prefers-reduced-motion` respected
+| Section | What it does |
+|---------|-------------|
+| **Preloader** | Letter-by-letter logo reveal, gold progress bar, skipped on return visits |
+| **Custom cursor** | Gold dot + lagging ring, grows on hover |
+| **Hero** | Canvas particle background, split-text entrance, typing tagline, animated stat counters, mouse parallax |
+| **Barbers** | 3D CSS flip cards — front shows name/role, back shows specialties + Book + Schedule |
+| **Styles & Price** | 9 hairstyle cards with category filter tabs and a quick-view modal |
+| **Booking** | 3-step wizard (Barber → Details → Confirm) submitting to Google Sheets |
+| **Contact** | Split layout with floating-label form, live validation, submits to Google Sheets |
+| **Auth** | Slide-in right-panel modal — register and login with localStorage |
+| **Footer** | Social links, navigation, back-to-top button |
 
 ---
 
@@ -64,44 +43,34 @@
 
 | Layer | Technology |
 |-------|-----------|
-| Markup | HTML5 (single `index.html`) |
+| Markup | HTML5 — single `index.html` |
 | Styling | CSS3 · Bootstrap 5.3 CDN |
 | Scripting | Vanilla JavaScript · jQuery 3.5 CDN |
-| Fonts | Google Fonts — Poppins · Bebas Neue · Montserrat |
+| Fonts | Google Fonts — Bebas Neue · Poppins |
 | Icons | Font Awesome 6.3 |
 | Backend | Google Apps Script → Google Sheets |
 | Auth | Browser `localStorage` |
-| Hosting | W3Spaces |
+| Images | Unsplash CDN (free licence) |
 
 ---
 
-## Project Structure
+## Design System
 
-```
-WebTechProject/
-├── index.html              # Single-page application (all sections)
-├── logo1.png               # Brand logo
-├── profile3.svg            # Profile icon (navbar)
-├── bg2.jpg                 # Background texture
-│
-├── images/                 # Hairstyle photos
-│   ├── afro.jpg
-│   ├── bowl.jpg
-│   ├── crew.jpg
-│   ├── curly.jpg
-│   ├── curtain.jpg
-│   ├── frenchcrop.jpg
-│   ├── highfade.jpg
-│   ├── lowfade.jpg
-│   └── mullet.jpg
-│
-├── docs/
-│   └── superpowers/
-│       └── specs/
-│           └── 2026-05-14-portfolio-redesign-design.md
-│
-└── README.md
-```
+| Token | Value | Usage |
+|-------|-------|-------|
+| `--gold` | `#b8952a` | Primary accent — CTAs, active states, stat numbers |
+| `--gold-light` | `#d4af50` | Hover state on gold elements |
+| `--bg` | `#0c0c0c` | Page background |
+| `--bg-1` | `#111111` | Section surface |
+| `--bg-2` | `#181818` | Card / input background |
+| `--bg-3` | `#202020` | Borders and dividers |
+| `--ink` | `#f0ece4` | Primary text |
+| `--ink-2` | `#a09a8e` | Secondary text |
+| `--ink-3` | `#555048` | Muted / placeholder text |
+| Font display | Bebas Neue | Headings, section labels |
+| Font body | Poppins | All body copy |
+
+Spacing follows a strict **8-point grid** (`--s1` = 8px → `--s10` = 128px).
 
 ---
 
@@ -133,7 +102,17 @@ WebTechProject/
 | Saturday | 2:30 PM – 10:00 PM |
 | Sunday | 2:30 PM – 8:00 PM |
 
-> Prayer/Rest break: 7:00 – 8:00 PM daily ☪️
+Prayer/rest break 7:00 – 8:00 PM daily.
+
+---
+
+## Our Barbers
+
+| Name | Role | Specialties |
+|------|------|-------------|
+| Aliff | Senior Barber | Fade & Taper · Classic Cuts · Beard Trim |
+| Ahmad | Head Barber | Modern Styles · Skin Fade · Creative Cuts |
+| Abrar | Style Specialist | Curly & Afro · French Crop · Hair Design |
 
 ---
 
@@ -141,20 +120,59 @@ WebTechProject/
 
 Forms submit directly to Google Sheets via Google Apps Script — no server required.
 
-- **Booking form** → captures Name, Date, Time, Barber
-- **Contact form** → captures First Name, Last Name, Email, Message
-
-Data is instantly available in the connected Google Sheet for the shop owner.
+| Form | Fields captured |
+|------|----------------|
+| Booking | Name · Date · Time · Barber |
+| Contact | First Name · Last Name · Email · Message |
+| Schedule viewer | Reads bookings from sheet, renders styled filterable table |
 
 ---
 
-## Our Barbers
+## Project Structure
 
-| Name | Role |
-|------|------|
-| Aliff | Senior Barber |
-| Ahmad | Head Barber |
-| Abrar | Style Specialist |
+```
+JihadBarbershop/
+├── index.html        # Single-page application (all sections)
+├── images/           # Hairstyle photos (add locally — see below)
+│   ├── afro.jpg
+│   ├── bowl.jpg
+│   ├── crew.jpg
+│   ├── curly.jpg
+│   ├── curtain.jpg
+│   ├── frenchcrop.jpg
+│   ├── highfade.jpg
+│   ├── lowfade.jpg
+│   └── mullet.jpg
+└── README.md
+```
+
+> Images are loaded from Unsplash CDN by default. To use local photos instead, add them to an `images/` folder and update the `src` attributes in `index.html`.
+
+---
+
+## Getting Started
+
+```bash
+git clone https://github.com/hakimi-as/JihadBarbershop.git
+cd JihadBarbershop
+
+# Open in browser — no build step needed
+start index.html
+```
+
+---
+
+## Browser Support
+
+| Browser | Support |
+|---------|---------|
+| Chrome 90+ | Full |
+| Firefox 88+ | Full |
+| Safari 14+ | Full |
+| Edge 90+ | Full |
+| Mobile (iOS / Android) | Responsive from 375px |
+
+`prefers-reduced-motion` is respected — all animations are disabled for users who request it.
 
 ---
 
@@ -168,66 +186,4 @@ Data is instantly available in the connected Google Sheet for the shop owner.
 
 ---
 
-## Design System
-
-| Token | Value |
-|-------|-------|
-| Primary Gold | `#c6a050` |
-| Gold Light | `#e8c870` |
-| Background | `#0a0a0a` |
-| Surface | `#111111` |
-| Text Primary | `#ffffff` |
-| Text Muted | `#666666` |
-| Font Display | Bebas Neue |
-| Font Body | Poppins |
-
----
-
-## Getting Started
-
-```bash
-# Clone the repository
-git clone https://github.com/hakimi-as/WebTechProject.git
-
-# Open in browser (no server needed)
-open index.html
-```
-
-Or simply open `index.html` in any modern browser.
-
----
-
-## Browser Support
-
-| Browser | Support |
-|---------|---------|
-| Chrome 90+ | ✅ Full |
-| Firefox 88+ | ✅ Full |
-| Safari 14+ | ✅ Full |
-| Edge 90+ | ✅ Full |
-| Mobile (iOS/Android) | ✅ Responsive |
-
----
-
-## Roadmap
-
-- [x] Multi-page site (v1)
-- [ ] Single-page cinematic rebuild (v2 — in progress)
-- [ ] Preloader + custom cursor
-- [ ] 3D barber card flip
-- [ ] Multi-step booking wizard
-- [ ] Auth modal overlay
-- [ ] Gold particle canvas hero
-
----
-
-## License
-
-© 2024 Jihad Barbershop Sdn Bhd. All rights reserved.  
-Web design by **Gransazer**.
-
----
-
-<div align="center">
-  <sub>Built with HTML · CSS · JavaScript · Google Sheets</sub>
-</div>
+© 2024 Jihad Barbershop. Web design by **Gransazer**.
